@@ -1,0 +1,17 @@
+# Raw data files (excluded to respect dataset size and licensing terms)
+data/raw/*.csv
+data/raw/*.xlsx
+data/raw/*.parquet
+*.csv
+
+# Local environment & credentials
+.env
+*.local
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
+*.tmp
