@@ -115,3 +115,12 @@ beverage-fmcg-business-intelligence/
 | Day 12 | Product & inventory dashboards (Pages 2–3) | Pending | |
 | Day 13 | Promotion dashboard, validation & insights (Page 4) | Pending | |
 | Day 14 | GitHub documentation & final review | Pending | |
+
+---
+
+## Quick Start (Local Setup)
+
+1. Clone this repository and download the Kaggle dataset (`FMCG_2022_2024.csv`) into `data/raw/`.
+2. Create or connect to a PostgreSQL database named `fmcg_business_intelligence`.
+3. Run the progressive SQL scripts in `sql/` in numerical order (`01_` onward).
+4. Open the Power BI Desktop workbook in `power_bi/` and refresh the PostgreSQL data source connection.
