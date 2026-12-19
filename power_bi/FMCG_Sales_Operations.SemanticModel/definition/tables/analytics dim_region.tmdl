@@ -1,0 +1,32 @@
+table 'analytics dim_region'
+	lineageTag: 108d2c73-50b4-4d86-9dc6-66df172badad
+
+	column region
+		dataType: string
+		lineageTag: 9d7d1b8c-2b17-46d9-bf40-59344b074e2b
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a737f3d1-6189-49ee-9256-07ebb18ddd21
+		summarizeBy: none
+		sourceColumn: region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'analytics dim_region' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "fmcg_business_intelligence"),
+				    analytics_dim_region = Source{[Schema="analytics",Item="dim_region"]}[Data]
+				in
+				    analytics_dim_region
+
+	annotation PBI_ResultType = Table
+

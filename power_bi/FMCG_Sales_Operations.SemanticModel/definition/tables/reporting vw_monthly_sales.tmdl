@@ -1,0 +1,81 @@
+table 'reporting vw_monthly_sales'
+	lineageTag: 37644982-8628-4580-8afa-2ffbda028413
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: e342acd7-fcee-4b2a-9611-abca0cfcd258
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: c91a0329-0678-4e3f-913b-edeccf922604
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3ceafcea-1c8c-44b7-b876-9a733b1b72cc
+		summarizeBy: none
+		sourceColumn: month_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column total_units_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 87708041-d9a7-4d84-b082-d60924b79247
+		summarizeBy: sum
+		sourceColumn: total_units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_revenue
+		dataType: double
+		lineageTag: 43db7bb1-ee61-40fc-a55f-cdb56b7994b7
+		summarizeBy: sum
+		sourceColumn: total_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_records
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c54322a-daa5-4821-a0df-b766fe90fec5
+		summarizeBy: sum
+		sourceColumn: total_records
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_unit_price
+		dataType: double
+		lineageTag: 1b74cb02-ff9d-4c1d-a8fd-b7663938979c
+		summarizeBy: sum
+		sourceColumn: average_unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'reporting vw_monthly_sales' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "fmcg_business_intelligence"),
+				    reporting_vw_monthly_sales = Source{[Schema="reporting",Item="vw_monthly_sales"]}[Data]
+				in
+				    reporting_vw_monthly_sales
+
+	annotation PBI_ResultType = Table
+

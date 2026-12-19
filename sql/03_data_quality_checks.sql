@@ -84,15 +84,13 @@ SELECT
     sku,
     COUNT(DISTINCT brand) AS brand_count,
     COUNT(DISTINCT segment) AS segment_count,
-    COUNT(DISTINCT category) AS category_count,
-    COUNT(DISTINCT pack_type) AS pack_type_count
+    COUNT(DISTINCT category) AS category_count
 FROM staging.raw_fmcg_sales
 GROUP BY sku
 HAVING
     COUNT(DISTINCT brand) > 1
     OR COUNT(DISTINCT segment) > 1
     OR COUNT(DISTINCT category) > 1
-    OR COUNT(DISTINCT pack_type) > 1
 ORDER BY sku;
 
 

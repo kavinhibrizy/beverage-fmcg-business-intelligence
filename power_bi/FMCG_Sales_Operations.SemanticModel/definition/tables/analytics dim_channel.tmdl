@@ -1,0 +1,32 @@
+table 'analytics dim_channel'
+	lineageTag: a7a5d3e4-a5ad-476a-80aa-b24958ab12a9
+
+	column channel
+		dataType: string
+		lineageTag: 42f2c42d-0b41-4b79-ba13-3e79664645e5
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d31ff901-ad3a-4242-ae09-9c8bb916719b
+		summarizeBy: none
+		sourceColumn: channel_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'analytics dim_channel' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "fmcg_business_intelligence"),
+				    analytics_dim_channel = Source{[Schema="analytics",Item="dim_channel"]}[Data]
+				in
+				    analytics_dim_channel
+
+	annotation PBI_ResultType = Table
+

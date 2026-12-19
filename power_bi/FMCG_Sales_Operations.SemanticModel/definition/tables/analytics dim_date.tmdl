@@ -1,0 +1,119 @@
+table 'analytics dim_date'
+	lineageTag: 0ba209a9-377d-4499-be2b-c198a3e23e24
+	dataCategory: Time
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: f252f016-afec-4ebc-80e4-fdc213b6dea0
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e52c277-c4d1-4505-994b-818ca58b344a
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: d86d19d9-19d8-4731-9fd0-ea47505832bd
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6a384144-03ae-41a7-a5cf-afcf92fb0cf5
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: b5585567-4ce5-4ab1-a2c2-126637b4f22d
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 82c07c31-a707-442d-91e3-9385863e5d02
+		summarizeBy: none
+		sourceColumn: week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3c41bcdc-c4c6-4142-a01f-6a2be3ffd0dc
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: a78c18c0-6532-4e92-bef1-20a42e29e836
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: deb46548-b1d3-4b15-9a80-403081ecd4ec
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Month = FORMAT('analytics dim_date'[full_date], "YYYY-MM")
+		dataType: string
+		lineageTag: 0c594411-0c6c-4fe3-a827-52733b787924
+		summarizeBy: none
+		sortByColumn: 'Year-Month Key'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year-Month Key' = 'analytics dim_date'[year] * 100 + 'analytics dim_date'[month]
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5e7ae4c3-8571-4cf9-9220-7c7e40ff2d8a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'analytics dim_date' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "fmcg_business_intelligence"),
+				    analytics_dim_date = Source{[Schema="analytics",Item="dim_date"]}[Data]
+				in
+				    analytics_dim_date
+
+	annotation PBI_ResultType = Table
+

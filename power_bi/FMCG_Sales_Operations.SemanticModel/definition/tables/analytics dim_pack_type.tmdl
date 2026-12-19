@@ -1,0 +1,32 @@
+table 'analytics dim_pack_type'
+	lineageTag: 1cd4521d-7f84-4f0a-a2d5-a353391dd55f
+
+	column pack_type
+		dataType: string
+		lineageTag: e02e29a4-febd-41df-b159-cf5e01a45e6e
+		summarizeBy: none
+		sourceColumn: pack_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column pack_type_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8f81e9f6-9cfe-4e85-b303-26c65f9fa647
+		summarizeBy: none
+		sourceColumn: pack_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'analytics dim_pack_type' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "fmcg_business_intelligence"),
+				    analytics_dim_pack_type = Source{[Schema="analytics",Item="dim_pack_type"]}[Data]
+				in
+				    analytics_dim_pack_type
+
+	annotation PBI_ResultType = Table
+

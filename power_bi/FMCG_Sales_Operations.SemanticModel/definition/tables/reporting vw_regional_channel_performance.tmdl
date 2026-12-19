@@ -1,0 +1,68 @@
+table 'reporting vw_regional_channel_performance'
+	lineageTag: 7a20d1d3-4635-4d38-84f2-4b2311028641
+
+	column region
+		dataType: string
+		lineageTag: 6f4d94d9-7341-45a9-a472-c99c055fbf7e
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: 0e527033-53a3-4188-ae66-349fb5f3afdd
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_units_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 85d5d430-66a0-455e-a2df-7209149649ba
+		summarizeBy: sum
+		sourceColumn: total_units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_revenue
+		dataType: double
+		lineageTag: bc92de4b-67c1-4190-8ae3-d3c60cf308d9
+		summarizeBy: sum
+		sourceColumn: total_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_records
+		dataType: int64
+		formatString: 0
+		lineageTag: b16230dd-ab6d-4caa-a55d-52f55b903358
+		summarizeBy: sum
+		sourceColumn: total_records
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_delivery_days
+		dataType: double
+		lineageTag: 5b00e1b0-a57c-4910-a0b0-6b9c6591b831
+		summarizeBy: sum
+		sourceColumn: average_delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'reporting vw_regional_channel_performance' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "fmcg_business_intelligence"),
+				    reporting_vw_regional_channel_performance = Source{[Schema="reporting",Item="vw_regional_channel_performance"]}[Data]
+				in
+				    reporting_vw_regional_channel_performance
+
+	annotation PBI_ResultType = Table
+

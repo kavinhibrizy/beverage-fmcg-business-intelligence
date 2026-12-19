@@ -1,0 +1,84 @@
+table 'reporting vw_product_performance'
+	lineageTag: 4e4c3127-3ad7-4a48-ad34-ed61504f6b5b
+
+	column sku
+		dataType: string
+		lineageTag: 29306a20-a507-4681-ba7f-ca2a321cc4bc
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: c7a093f9-101f-4ba8-b5a2-99307578213d
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: 3981f039-0603-4a54-b041-f6e1b20d6816
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: ef6e9ba4-6a24-478a-b74f-558f368100c9
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_units_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: cb1079dc-48b9-419f-97c3-7d122665506f
+		summarizeBy: sum
+		sourceColumn: total_units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_revenue
+		dataType: double
+		lineageTag: b268332b-cd47-44d5-a55f-14a298dad98a
+		summarizeBy: sum
+		sourceColumn: total_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_records
+		dataType: int64
+		formatString: 0
+		lineageTag: 07f1e664-92c0-4300-8530-3bb096198265
+		summarizeBy: sum
+		sourceColumn: total_records
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_unit_price
+		dataType: double
+		lineageTag: d0c13cc2-3d5f-45cd-821a-772cd3d982bf
+		summarizeBy: sum
+		sourceColumn: average_unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'reporting vw_product_performance' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "fmcg_business_intelligence"),
+				    reporting_vw_product_performance = Source{[Schema="reporting",Item="vw_product_performance"]}[Data]
+				in
+				    reporting_vw_product_performance
+
+	annotation PBI_ResultType = Table
+

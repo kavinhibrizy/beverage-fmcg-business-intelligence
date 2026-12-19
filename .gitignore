@@ -8,10 +8,34 @@ data/raw/*.parquet
 .env
 *.local
 
+# Power BI local cache
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/Cache.abf
+**/DataModel
+
+# Local backups
+power_bi/_pbir_backups/
+power_bi/_tmdl_backups/
+power_bi/*_backup.pbix
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+$TEMP/
+
+# Local AI agent skills (keep locally; exclude from GitHub push)
+.agents/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
 # OS & editor artifacts
 .DS_Store
 Thumbs.db
 desktop.ini
 .vscode/
-*.log
-*.tmp
+.idea/

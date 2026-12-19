@@ -1,0 +1,30 @@
+relationship b71a676f-f73c-4094-b6f9-375ab64c905b
+	fromColumn: 'analytics fact_sales'.channel_key
+	toColumn: 'analytics dim_channel'.channel_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 749c7897-eea4-4880-bf20-9b902aee0fd9
+	fromColumn: 'analytics fact_sales'.date_key
+	toColumn: 'analytics dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship aaaf2d71-444d-4615-902b-e1acf6182ca6
+	fromColumn: 'analytics fact_sales'.pack_type_key
+	toColumn: 'analytics dim_pack_type'.pack_type_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship ab55b13f-6a44-487b-82ef-7d9e1cac7e66
+	fromColumn: 'analytics fact_sales'.product_key
+	toColumn: 'analytics dim_product'.product_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship a5c5c298-809c-4291-8e09-5620548ed15d
+	fromColumn: 'analytics fact_sales'.region_key
+	toColumn: 'analytics dim_region'.region_key
+
+	annotation PBI_IsFromSource = FS
+

@@ -26,10 +26,10 @@ SELECT DISTINCT
     EXTRACT(YEAR FROM date)::INT AS year,
     EXTRACT(QUARTER FROM date)::INT AS quarter,
     EXTRACT(MONTH FROM date)::INT AS month,
-    TO_CHAR(date, 'Month') AS month_name,
+    TRIM(TO_CHAR(date, 'Month')) AS month_name,
     EXTRACT(WEEK FROM date)::INT AS week_number,
     EXTRACT(DOW FROM date)::INT AS day_of_week,
-    TO_CHAR(date, 'Day') AS day_name
+    TRIM(TO_CHAR(date, 'Day')) AS day_name
 FROM transform.fmcg_sales_clean;
 
 
@@ -128,3 +128,16 @@ UNION ALL
 
 SELECT 'dim_pack_type', COUNT(*)
 FROM analytics.dim_pack_type;
+
+--- 7. unique constraints
+ALTER TABLE analytics.dim_product
+ADD CONSTRAINT uq_dim_product_sku UNIQUE (sku);
+
+ALTER TABLE analytics.dim_channel
+ADD CONSTRAINT uq_dim_channel UNIQUE (channel);
+
+ALTER TABLE analytics.dim_region
+ADD CONSTRAINT uq_dim_region UNIQUE (region);
+
+ALTER TABLE analytics.dim_pack_type
+ADD CONSTRAINT uq_dim_pack_type UNIQUE (pack_type);

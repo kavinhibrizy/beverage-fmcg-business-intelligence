@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-ID
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["reporting vw_monthly_sales","reporting vw_product_performance","reporting vw_operational_performance","reporting vw_promotion_performance","reporting vw_regional_channel_performance","analytics dim_channel","analytics dim_date","analytics dim_pack_type","analytics dim_product","analytics fact_sales","analytics dim_region"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'reporting vw_monthly_sales'
+ref table 'reporting vw_product_performance'
+ref table 'reporting vw_operational_performance'
+ref table 'reporting vw_promotion_performance'
+ref table 'reporting vw_regional_channel_performance'
+ref table 'analytics dim_channel'
+ref table 'analytics dim_date'
+ref table 'analytics dim_pack_type'
+ref table 'analytics dim_product'
+ref table 'analytics fact_sales'
+ref table 'analytics dim_region'
+ref table _Measures
+
+ref cultureInfo en-US
+

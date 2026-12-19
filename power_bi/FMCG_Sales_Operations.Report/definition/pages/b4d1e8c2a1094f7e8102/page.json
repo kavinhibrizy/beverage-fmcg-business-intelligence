@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "b4d1e8c2a1094f7e8102",
+  "displayName": "Product & Brand Intelligence",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F5F6F8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "dd512b53454df042ec6a",
+      "target": "6e997da7d47ffa1d8c4f",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dd512b53454df042ec6a",
+      "target": "42cec4e4d4d058624e41",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dd512b53454df042ec6a",
+      "target": "667e228b74af2128573b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dd512b53454df042ec6a",
+      "target": "368cb4b5ec9033bface8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dd512b53454df042ec6a",
+      "target": "289ad759f61560204113",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dd512b53454df042ec6a",
+      "target": "ee219b5cf666691a1ed8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "289ad759f61560204113",
+      "target": "6e997da7d47ffa1d8c4f",
+      "type": "DataFilter"
+    },
+    {
+      "source": "289ad759f61560204113",
+      "target": "42cec4e4d4d058624e41",
+      "type": "DataFilter"
+    },
+    {
+      "source": "289ad759f61560204113",
+      "target": "667e228b74af2128573b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "289ad759f61560204113",
+      "target": "368cb4b5ec9033bface8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "289ad759f61560204113",
+      "target": "dd512b53454df042ec6a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "289ad759f61560204113",
+      "target": "ee219b5cf666691a1ed8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ee219b5cf666691a1ed8",
+      "target": "6e997da7d47ffa1d8c4f",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ee219b5cf666691a1ed8",
+      "target": "42cec4e4d4d058624e41",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ee219b5cf666691a1ed8",
+      "target": "667e228b74af2128573b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ee219b5cf666691a1ed8",
+      "target": "368cb4b5ec9033bface8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ee219b5cf666691a1ed8",
+      "target": "dd512b53454df042ec6a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ee219b5cf666691a1ed8",
+      "target": "289ad759f61560204113",
+      "type": "DataFilter"
+    }
+  ]
+}

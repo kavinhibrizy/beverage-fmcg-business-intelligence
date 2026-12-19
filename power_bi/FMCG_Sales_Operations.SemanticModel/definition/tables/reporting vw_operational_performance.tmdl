@@ -1,0 +1,78 @@
+table 'reporting vw_operational_performance'
+	lineageTag: 2d53f713-c183-4561-8acd-6df72002844b
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: e8df3cf1-118a-484a-bcee-a96dd7004099
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 769b9faa-33ba-4ccb-a532-714ff15cdcc9
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 91c79e87-9953-4275-abae-fbd0df0b4a04
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_stock_available
+		dataType: double
+		lineageTag: 6224911b-abdc-436a-b545-dc5fc414b235
+		summarizeBy: sum
+		sourceColumn: average_stock_available
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_delivered_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d84caf9-9fa0-4848-b68c-a5ac2d920a36
+		summarizeBy: sum
+		sourceColumn: total_delivered_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_units_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 22057a6c-b75b-4e21-924d-3d19d0c435d2
+		summarizeBy: sum
+		sourceColumn: total_units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_delivery_days
+		dataType: double
+		lineageTag: af8a544b-79d0-410e-8cbf-d9361957d91c
+		summarizeBy: sum
+		sourceColumn: average_delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'reporting vw_operational_performance' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "fmcg_business_intelligence"),
+				    reporting_vw_operational_performance = Source{[Schema="reporting",Item="vw_operational_performance"]}[Data]
+				in
+				    reporting_vw_operational_performance
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 213.62457337883956,
+        "y": 78.63481228668941
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 334.2261341874306,
+            "y": -50
+          },
+          "nodeIndex": "analytics dim_channel",
+          "nodeLineageTag": "a7a5d3e4-a5ad-476a-80aa-b24958ab12a9",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 43.582433492769951
+          },
+          "nodeIndex": "analytics dim_date",
+          "nodeLineageTag": "0ba209a9-377d-4499-be2b-c198a3e23e24",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 539.32702765156068,
+            "y": 509.30450136503953
+          },
+          "nodeIndex": "analytics dim_pack_type",
+          "nodeLineageTag": "1cd4521d-7f84-4f0a-a2d5-a353391dd55f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 618.45889833425235,
+            "y": 112.57642597676886
+          },
+          "nodeIndex": "analytics dim_product",
+          "nodeLineageTag": "0fcec92c-39ce-4d2c-85c1-43d82f0f6205",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 119.83750969831482,
+            "y": 509.30870046625591
+          },
+          "nodeIndex": "analytics dim_region",
+          "nodeLineageTag": "108d2c73-50b4-4d86-9dc6-66df172badad",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 334.22793988889339,
+            "y": 159.12250324002457
+          },
+          "nodeIndex": "analytics fact_sales",
+          "nodeLineageTag": "0b5dc629-ff47-4669-a144-bed3ba3547b3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 863.73356351216341,
+            "y": 215.42635079141127
+          },
+          "nodeIndex": "reporting vw_monthly_sales",
+          "nodeLineageTag": "37644982-8628-4580-8afa-2ffbda028413",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1136.4588983342524,
+            "y": 219.65435023312796
+          },
+          "nodeIndex": "reporting vw_operational_performance",
+          "nodeLineageTag": "2d53f713-c183-4561-8acd-6df72002844b",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1420.4588983342524,
+            "y": 207.65435023312796
+          },
+          "nodeIndex": "reporting vw_product_performance",
+          "nodeLineageTag": "4e4c3127-3ad7-4a48-ad34-ed61504f6b5b",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1704.4588983342524,
+            "y": 219.65435023312796
+          },
+          "nodeIndex": "reporting vw_promotion_performance",
+          "nodeLineageTag": "3a629b55-ab4b-434e-8ef6-e52bf25d1196",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1988.4588983342524,
+            "y": 231.65435023312796
+          },
+          "nodeIndex": "reporting vw_regional_channel_performance",
+          "nodeLineageTag": "7a20d1d3-4635-4d38-84f2-4b2311028641",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 9
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 152.60416666666669,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

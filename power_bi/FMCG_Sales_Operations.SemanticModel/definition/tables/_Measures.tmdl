@@ -1,0 +1,93 @@
+table _Measures
+	lineageTag: 59015e5c-fe35-4474-a06b-4850baae2871
+
+	measure 'Total Revenue' = SUM('analytics fact_sales'[sales_revenue])
+		formatString: #,##0.00
+		lineageTag: ee97e8ad-1423-48f9-8555-e838ef4677a9
+
+	measure 'Total Units Sold' = SUM('analytics fact_sales'[units_sold])
+		formatString: #,##0
+		lineageTag: f1caa1a8-cfb0-40e1-ba8f-ab23c85a2b3e
+
+	measure 'Total Delivered Qty' = SUM('analytics fact_sales'[delivered_qty])
+		formatString: #,##0
+		lineageTag: cc2b18cb-4d95-435d-be4f-8fe799a3d50a
+
+	/// Count of fact table observation rows; not transactions.
+	measure 'Sales Records' = COUNTROWS('analytics fact_sales')
+		formatString: #,##0
+		lineageTag: db5acb6a-1a30-469b-909d-6600e970c340
+
+	measure 'Weighted Avg Selling Price' = DIVIDE([Total Revenue], [Total Units Sold])
+		formatString: #,##0.00
+		lineageTag: 12fed607-b8c6-42f1-9207-dc1bb88ff5a5
+
+	measure 'Unweighted Avg Unit Price' = AVERAGE('analytics fact_sales'[price_unit])
+		formatString: #,##0.00
+		lineageTag: af2d9d56-1ac8-4b3a-9d0b-19257f6a68e3
+
+	/// Distinct SKUs with positive units_sold under the active filter context.
+	measure 'Active SKUs' = CALCULATE(DISTINCTCOUNT('analytics fact_sales'[product_key]), 'analytics fact_sales'[units_sold] > 0)
+		formatString: #,##0
+		lineageTag: c3363397-b03e-45e2-a965-9dbd921b4787
+
+	measure 'Avg Delivery Days' = AVERAGE('analytics fact_sales'[delivery_days])
+		formatString: 0.00
+		lineageTag: 562a8273-82db-4ab0-bd28-0330141087b6
+
+	/// Average stock snapshot per observation; never sum stock across dates.
+	measure 'Avg Stock Available' = AVERAGE('analytics fact_sales'[stock_available])
+		formatString: #,##0.0
+		lineageTag: eff187f4-dec8-4678-8208-5cc2ec780c39
+
+	/// Fact table observations where stock_available = 0; not confirmed stockouts.
+	measure 'Zero-Stock Observations' = CALCULATE(COUNTROWS('analytics fact_sales'), 'analytics fact_sales'[stock_available] = 0)
+		formatString: #,##0
+		lineageTag: e8d4d992-a803-4aad-835b-27ff926ef196
+
+	/// Percentage of fact records where stock_available = 0; not a confirmed stockout rate.
+	measure 'Zero-Stock Observation Rate' = DIVIDE([Zero-Stock Observations], [Sales Records])
+		formatString: 0.0%
+		lineageTag: 6243c2cc-b801-41f1-a781-256307ee27c5
+
+	measure 'Avg Units per Record' = AVERAGE('analytics fact_sales'[units_sold])
+		formatString: 0.00
+		lineageTag: 6877e872-2f2a-40cc-8129-5297334a82ab
+
+	/// Descriptive revenue observed on promoted records (promotion_flag = 1); non-causal.
+	measure 'Promo Revenue' = CALCULATE([Total Revenue], 'analytics fact_sales'[promotion_flag] = 1)
+		formatString: #,##0.00
+		lineageTag: c1f7df02-6f66-492f-aa42-3e33ca414e5f
+
+	/// Descriptive share of total revenue on promoted records; non-causal.
+	measure 'Promo Revenue Share %' = DIVIDE([Promo Revenue], [Total Revenue])
+		formatString: 0.0%
+		lineageTag: fa90e2b4-f183-431e-93b7-83983f711c0e
+
+	/// Descriptive average units per promoted record; non-causal.
+	measure 'Promo Avg Units per Record' = CALCULATE([Avg Units per Record], 'analytics fact_sales'[promotion_flag] = 1)
+		formatString: 0.00
+		lineageTag: 3f231f2e-0334-4297-98ab-ceb5173e6f64
+
+	/// Descriptive average units per non-promoted record; baseline for comparison.
+	measure 'Non-Promo Avg Units per Record' = CALCULATE([Avg Units per Record], 'analytics fact_sales'[promotion_flag] = 0)
+		formatString: 0.00
+		lineageTag: 0318a119-0961-4fc4-915f-70719d950700
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 592cfe87-b794-4b25-9597-1b4e1af5cbb2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = { 0 }
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,56 @@
+table 'analytics dim_product'
+	lineageTag: 0fcec92c-39ce-4d2c-85c1-43d82f0f6205
+
+	column sku
+		dataType: string
+		lineageTag: 83d72ca6-789e-48b5-a80e-0c4c17b3f874
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: 9679eb1d-554d-4730-a42b-5b35323814f1
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: 66ada5fd-27ef-491a-a1a4-ba80f91741c0
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 43b0b1d4-437f-4585-a317-b5e274f9de68
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0dd8730d-0123-4e2f-bc14-35ef44642298
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'analytics dim_product' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "fmcg_business_intelligence"),
+				    analytics_dim_product = Source{[Schema="analytics",Item="dim_product"]}[Data]
+				in
+				    analytics_dim_product
+
+	annotation PBI_ResultType = Table
+

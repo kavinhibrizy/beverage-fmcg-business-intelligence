@@ -1,0 +1,146 @@
+table 'analytics fact_sales'
+	lineageTag: 0b5dc629-ff47-4669-a144-bed3ba3547b3
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5eb9a1b3-8bb7-45c2-8303-f4ea65fea535
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a2c41a3f-e397-446e-a807-51ec7850420a
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 68bd7e20-96cc-4b6d-9bd5-15d171159ee6
+		summarizeBy: none
+		sourceColumn: channel_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6c42b013-5625-4af0-8096-fb4f3bb42bc0
+		summarizeBy: none
+		sourceColumn: region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column pack_type_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8788783b-389e-48d3-a722-40c82e517fc0
+		summarizeBy: none
+		sourceColumn: pack_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column price_unit
+		dataType: double
+		lineageTag: 00732a09-1847-43e6-a017-e84c3da3700b
+		summarizeBy: none
+		sourceColumn: price_unit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column promotion_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 0343904b-4a08-41aa-ac8b-78776f236c2a
+		summarizeBy: none
+		sourceColumn: promotion_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c219357-4c93-4c4f-86f0-bd030948518c
+		summarizeBy: none
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_available
+		dataType: int64
+		formatString: 0
+		lineageTag: aaf009ef-7a15-443b-9fd5-459bda088618
+		summarizeBy: none
+		sourceColumn: stock_available
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 4cf0b419-13a1-44c2-aab7-c736e485a0bd
+		summarizeBy: sum
+		sourceColumn: delivered_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 623c3729-e877-4788-b533-e8e0a26ab039
+		summarizeBy: sum
+		sourceColumn: units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_revenue
+		dataType: double
+		lineageTag: f0c4e4a3-4d3e-455e-853c-ed66f2027cfb
+		summarizeBy: sum
+		sourceColumn: sales_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sales_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b08a984b-14ae-47a8-8b0d-18c167369eac
+		summarizeBy: none
+		sourceColumn: sales_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Promotion Status' = IF('analytics fact_sales'[promotion_flag] = 1, "Promotion", "No Promotion")
+		dataType: string
+		lineageTag: 6ef6e5ec-2254-43bc-8e1a-08cdc7287c56
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'analytics fact_sales' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "fmcg_business_intelligence"),
+				    analytics_fact_sales = Source{[Schema="analytics",Item="fact_sales"]}[Data]
+				in
+				    analytics_fact_sales
+
+	annotation PBI_ResultType = Table
+

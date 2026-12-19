@@ -7,6 +7,9 @@ CREATE SCHEMA IF NOT EXISTS reporting;
 
 
 -- 1. MONTHLY SALES PERFORMANCE
+-- Drop first so renaming total_transactions -> total_records succeeds on existing databases
+DROP VIEW IF EXISTS reporting.vw_monthly_sales;
+
 CREATE OR REPLACE VIEW reporting.vw_monthly_sales AS
 SELECT
     d.year,
@@ -19,7 +22,7 @@ SELECT
 
     SUM(f.units_sold) AS total_units_sold,
     SUM(f.sales_revenue) AS total_revenue,
-    COUNT(*) AS total_transactions,
+    COUNT(*) AS total_records,
     AVG(f.price_unit) AS average_unit_price
 
 FROM analytics.fact_sales f

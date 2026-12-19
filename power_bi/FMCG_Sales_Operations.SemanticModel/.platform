@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "FMCG_Sales_Operations"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "68767c8a-07c1-4eac-b71d-e9a2814fd169"
+  }
+}
